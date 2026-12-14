@@ -2249,7 +2249,7 @@ fn dropping_one_peer_leaves_the_rest_of_the_session_playing() {
 /// A peer that keeps media flowing while acking nothing is heard from
 /// constantly, so the 10 s member timeout never reaps it and the client's own
 /// silence timeout never fires either. Both links give up retransmitting
-/// after their 36 attempts, and that is what ends it: the server frees the
+/// after their 48 attempts, and that is what ends it: the server frees the
 /// seat and the client stops pretending it is in a session. Before, the
 /// give-up flag was set and read by nobody.
 #[test]
@@ -2266,7 +2266,7 @@ fn a_control_link_that_gives_up_ends_the_connection_at_both_ends() {
     // either side sends is ever acknowledged.
     let mut server_reaped = None;
     let mut client_gave_up = None;
-    for _ in 0..800 {
+    for _ in 0..1_000 {
         h.t += 100.0;
         let now = h.now_ms();
         let media = h.clients[idx].core.push_capture(now, &[0.0; 120]);
@@ -2294,16 +2294,16 @@ fn a_control_link_that_gives_up_ends_the_connection_at_both_ends() {
         }
     }
 
-    // The give-up horizon is 65 s. Well past the member timeout, which is
+    // The give-up horizon is about 89 s. Well past the member timeout, which is
     // the point: this reaps something the timeout cannot see.
     let reaped = server_reaped.expect("server never reaped the member");
     let gave_up = client_gave_up.expect("client never gave up");
     assert!(
-        (64_000..70_000).contains(&reaped),
+        (88_000..92_000).contains(&reaped),
         "server reaped at {reaped} ms"
     );
     assert!(
-        (64_000..70_000).contains(&gave_up),
+        (88_000..92_000).contains(&gave_up),
         "client gave up at {gave_up} ms"
     );
     assert_eq!(h.server.musicians_connected(), 0);

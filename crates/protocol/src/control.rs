@@ -74,15 +74,13 @@ pub const MAX_DATAGRAM_BYTES: usize = 2 * 1024;
 const RTO_INITIAL_MS: u64 = 100;
 const RTO_MAX_MS: u64 = 2_000;
 /// Attempts at one frame before the link declares the peer unreachable.
-/// A frame is retired only when it arrives and an ack comes back, so at the
-/// 50% loss in each direction the link is required to survive, one attempt
-/// succeeds about a quarter of the time. 20 left a lone straggler failing
-/// 0.25% of the time, measured over 60,000 lossy runs, which is what made
-/// the delivery property flaky; at 36 the same measurement is 0 in 60,000.
-/// The give-up horizon this buys, 65 s, is well past the 10 s member timeout
-/// that actually reaps a vanished peer, so it only ever helps a peer that is
-/// alive on a bad link.
-const MAX_SENDS: u32 = 36;
+/// A frame is retired only when it arrives and its ack comes back, so at 50%
+/// loss in each direction one attempt succeeds about a quarter of the time.
+/// Each attempt multiplies the chance of abandoning a live frame by 0.75, so
+/// at this budget that chance is about 0.03 times the single-attempt value.
+/// The horizon, about 89 s, is well past the 10 s member timeout that reaps a
+/// vanished peer, so it only helps a peer that is alive on a bad link.
+const MAX_SENDS: u32 = 48;
 
 /// Sequence numbers past the cumulative ack that a receiver will hold while
 /// waiting for the gap to fill. `ack_bits` advertises exactly 32 entries, so
