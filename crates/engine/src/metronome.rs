@@ -40,7 +40,7 @@ impl Metronome {
         if offset >= CLICK_SAMPLES {
             return 0.0;
         }
-        let accented = beat % u128::from(self.beats_per_bar.max(1)) == 0;
+        let accented = beat.is_multiple_of(u128::from(self.beats_per_bar.max(1)));
         let freq = if accented { BAR_HZ } else { BEAT_HZ };
         let t = offset as f32;
         (TAU * freq * t / 48_000.0).sin() * (-t / DECAY_SAMPLES).exp()

@@ -96,6 +96,21 @@ ignore = [
     "RUSTSEC-2026-0370",
     "RUSTSEC-2026-0371",
     "RUSTSEC-2026-0372",
+    # flacenc, the recorder's FLAC encoder, is the only crate on heapless 0.8
+    # and uses only heapless::Vec on primitive elements (new, from_slice,
+    # try_from, push, resize). None of the functions these advisories name is
+    # called; Vec's IntoIter drop (0577) is never reached. The heapless bans
+    # entry guards the path; a flacenc release on heapless 0.9 removes these
+    # ignores.
+    "RUSTSEC-2026-0574",
+    "RUSTSEC-2026-0575",
+    "RUSTSEC-2026-0576",
+    "RUSTSEC-2026-0577",
+    "RUSTSEC-2026-0578",
+    "RUSTSEC-2026-0579",
+    "RUSTSEC-2026-0580",
+    "RUSTSEC-2026-0581",
+    "RUSTSEC-2026-0582",
 ]
 
 [licenses]
@@ -181,6 +196,12 @@ wrappers = [
 [[bans.deny]]
 name = "zvariant_derive"
 wrappers = ["zvariant"]
+
+# Only flacenc may reach heapless below 0.9.4; see the ignores above.
+[[bans.deny]]
+name = "heapless"
+version = "<0.9.4"
+wrappers = ["flacenc"]
 
 [sources]
 unknown-registry = "deny"

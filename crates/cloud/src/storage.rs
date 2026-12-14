@@ -823,7 +823,7 @@ mod tests {
                 "S3 rejects non-final parts below 5 MiB"
             );
             assert!(
-                DEFAULT_PART_SIZE % PART_SIZE_MULTIPLE == 0,
+                DEFAULT_PART_SIZE.is_multiple_of(PART_SIZE_MULTIPLE),
                 "GCS requires non-final chunks to be a multiple of 256 KiB"
             );
         }

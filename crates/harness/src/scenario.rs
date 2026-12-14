@@ -68,7 +68,7 @@ impl Source {
             Source::ImpulseTrain { period_samples } => {
                 out.fill(0.0);
                 for (j, s) in out.iter_mut().enumerate() {
-                    if (first_sample + j as u64) % u64::from(period_samples) == 0 {
+                    if (first_sample + j as u64).is_multiple_of(u64::from(period_samples)) {
                         *s = 1.0;
                     }
                 }

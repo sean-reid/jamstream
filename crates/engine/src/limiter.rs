@@ -40,7 +40,7 @@ impl Limiter {
     /// Processes interleaved stereo in place, streaming across calls.
     pub fn process(&mut self, interleaved_stereo: &mut [f32]) {
         assert!(
-            interleaved_stereo.len() % 2 == 0,
+            interleaved_stereo.len().is_multiple_of(2),
             "stereo buffer length must be even"
         );
         for pair in interleaved_stereo.chunks_exact_mut(2) {
@@ -169,7 +169,7 @@ mod tests {
             lookahead in 0usize..128,
         ) {
             let mut buf: Vec<f32> = bits.iter().map(|&b| f32::from_bits(b)).collect();
-            if buf.len() % 2 != 0 {
+            if !buf.len().is_multiple_of(2) {
                 buf.pop();
             }
             let ceiling = db_to_lin(ceiling_db);

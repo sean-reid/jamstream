@@ -1460,7 +1460,7 @@ mod tests {
         lossy: bool,
     ) -> Option<f32> {
         stats.pulled += 1;
-        if lossy && stats.pulled % 4 == 0 {
+        if lossy && stats.pulled.is_multiple_of(4) {
             stats.lost += 1;
         }
         *tick += 1;
@@ -2842,7 +2842,11 @@ mod tests {
         let mut wakeup = 0u32;
         while *at <= closes_at {
             wakeup += 1;
-            *at += if wakeup % late_every == 0 { late } else { TICK };
+            *at += if wakeup.is_multiple_of(late_every) {
+                late
+            } else {
+                TICK
+            };
             watch.observe(*at, cushion, ThreadPriority::RealTime);
         }
     }

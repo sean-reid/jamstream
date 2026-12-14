@@ -56,7 +56,7 @@ impl VideoCadence {
     pub fn new(fps: u32) -> Self {
         assert!(fps > 0, "fps must be positive");
         assert!(
-            SAMPLE_RATE % fps == 0,
+            SAMPLE_RATE.is_multiple_of(fps),
             "fps must divide {SAMPLE_RATE} exactly, got {fps}"
         );
         VideoCadence {

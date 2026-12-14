@@ -19,7 +19,7 @@ members = [
 version = "0.5.7" # x-release-please-version
 publish = false
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.87"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/sean-reid/jamstream"
 
@@ -45,8 +45,7 @@ thiserror = "2"
 tracing = "0.1"
 rand = "0.10"
 proptest = "1"
-# Pinned to 0.7: criterion 0.8 raises its own rust-version to 1.86, above this
-# workspace's MSRV, and `cargo clippy --all-targets` would fail to resolve it.
+# Pinned to 0.7 while criterion 0.8 is evaluated against the 1.87 MSRV.
 # default-features off drops plotters and rayon, neither of which a text
 # report needs; cargo_bench_support is not default-off-able, `cargo bench`
 # refuses to run without it.
@@ -118,7 +117,7 @@ rubato = { version = "4", default-features = false }
 # never read) and `log`. What it adds to the lock is crc + crc-catalog,
 # heapless + hash32, md-5, seq-macro, and `built` at build time, all pure
 # Rust. flac-codec was the alternative and asks for rust-version 1.88, above
-# this workspace's 1.85.
+# this workspace's 1.87.
 flacenc = { version = "0.5", default-features = false }
 # FLAC decoder, dev-only: recordings are verified by decoding with an
 # independent implementation, never with the encoder's own decode feature.

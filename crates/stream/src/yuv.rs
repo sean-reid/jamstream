@@ -22,7 +22,7 @@ pub fn i420_len(width: u32, height: u32) -> usize {
 /// If the dimensions are odd or either buffer is the wrong length.
 pub fn rgba_to_i420(rgba: &[u8], width: u32, height: u32, out: &mut [u8]) {
     assert!(
-        width % 2 == 0 && height % 2 == 0,
+        width.is_multiple_of(2) && height.is_multiple_of(2),
         "yuv420p needs even dimensions, got {width}x{height}"
     );
     let (w, h) = (width as usize, height as usize);

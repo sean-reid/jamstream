@@ -215,7 +215,7 @@ impl Harness {
                     c.uplink_media_seen += 1;
                     let dropped = c
                         .drop_uplink_media_nth
-                        .is_some_and(|n| c.uplink_media_seen % n == 0);
+                        .is_some_and(|n| c.uplink_media_seen.is_multiple_of(n));
                     if dropped {
                         continue;
                     }
@@ -226,7 +226,7 @@ impl Harness {
                     }
                 }
                 c.stutter_step += 1;
-                if c.stutter_step % 2 == 0 {
+                if c.stutter_step.is_multiple_of(2) {
                     dgs.append(&mut c.stutter_queue);
                 }
             }
@@ -284,7 +284,7 @@ impl Harness {
             }
             c.downlink_seen += 1;
             if c.drop_downlink_nth
-                .is_some_and(|n| c.downlink_seen % n == 0)
+                .is_some_and(|n| c.downlink_seen.is_multiple_of(n))
             {
                 continue;
             }

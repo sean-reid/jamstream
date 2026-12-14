@@ -840,7 +840,10 @@ impl<H: ProcessHost> Pipeline<H> {
         if self.encoder.is_none() {
             return;
         }
-        debug_assert!(audio.len() % 2 == 0, "audio must be interleaved stereo");
+        debug_assert!(
+            audio.len().is_multiple_of(2),
+            "audio must be interleaved stereo"
+        );
         self.pcm.clear();
         self.pcm.reserve(audio.len() * 2);
         for &s in audio {

@@ -716,7 +716,7 @@ impl Server {
         self.panics += 1;
         // A peer that can provoke this can provoke it at line rate, and the
         // journal shares a small VM's disk with the recording.
-        if self.panics <= 10 || self.panics % 100 == 0 {
+        if self.panics <= 10 || self.panics.is_multiple_of(100) {
             tracing::error!(
                 panics = self.panics,
                 peer = %src,

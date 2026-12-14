@@ -15,7 +15,7 @@ at [jamstream.seanre.id](https://jamstream.seanre.id/).
 
 ## Build from source
 
-Rust stable, 1.85 or newer. On Debian or Ubuntu the desktop app also needs:
+Rust stable, 1.87 or newer. On Debian or Ubuntu the desktop app also needs:
 
 ```sh
 sudo apt-get install libasound2-dev libxkbcommon-dev libwayland-dev \
