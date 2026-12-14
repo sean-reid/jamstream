@@ -38,7 +38,10 @@ pub fn mix_into(
     exclude: Option<MemberId>,
     out: &mut [f32],
 ) {
-    assert!(out.len() % 2 == 0, "stereo bus length must be even");
+    assert!(
+        out.len().is_multiple_of(2),
+        "stereo bus length must be even"
+    );
     out.fill(0.0);
     for &(member, source) in sources {
         assert_eq!(source.len(), out.len(), "source length must match the bus");
