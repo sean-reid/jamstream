@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.8](https://github.com/sean-reid/jamstream/compare/v0.5.7...v0.5.8) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** clear the cargo-audit failures on main ([b26e7ec](https://github.com/sean-reid/jamstream/commit/b26e7ecdd7fb71a5ae78b45cf4192d895373089f))
+
 ## [0.5.7](https://github.com/sean-reid/jamstream/compare/v0.5.6...v0.5.7) (2026-11-26)
 
 
