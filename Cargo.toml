@@ -45,8 +45,7 @@ thiserror = "2"
 tracing = "0.1"
 rand = "0.10"
 proptest = "1"
-# Pinned to 0.7: criterion 0.8 raises its own rust-version to 1.86, above this
-# workspace's MSRV, and `cargo clippy --all-targets` would fail to resolve it.
+# Pinned to 0.7 while criterion 0.8 is evaluated against the 1.87 MSRV.
 # default-features off drops plotters and rayon, neither of which a text
 # report needs; cargo_bench_support is not default-off-able, `cargo bench`
 # refuses to run without it.
