@@ -3268,6 +3268,10 @@ fn the_stereo_pick_keeps_both_sides_through_the_server() {
     let left_660 = tone_energy(&l, rate, 660.0);
     let right_440 = tone_energy(&r, rate, 440.0);
     let right_660 = tone_energy(&r, rate, 660.0);
+    println!(
+        "stereo pick: left 440={left_440:.0} 660={left_660:.0}, right 440={right_440:.0} 660={right_660:.0}, window at {} samples",
+        (all.len() / 4) * 2
+    );
     assert!(
         left_440 > TONE_FLOOR,
         "left should carry its 440 Hz tone, reads {left_440}"
@@ -3283,6 +3287,19 @@ fn the_stereo_pick_keeps_both_sides_through_the_server() {
     assert!(
         right_440 < right_660 * 0.1,
         "the left tone leaked onto the right side: {right_440} against {right_660}"
+    );
+}
+
+/// The stereo measurement only reaches a log on a passing run because
+/// `.config/nextest.toml` names this test for publishing. Filters there are
+/// exact matches, so a rename has to land in both places or in neither.
+#[test]
+fn the_measured_tests_are_named_in_the_nextest_config() {
+    const CONFIG: &str = include_str!("../../../.config/nextest.toml");
+    let name = stringify!(the_stereo_pick_keeps_both_sides_through_the_server);
+    assert!(
+        CONFIG.contains(&format!("test(={name})")),
+        ".config/nextest.toml no longer names {name}, so its measurement is being printed into a void"
     );
 }
 
