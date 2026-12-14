@@ -3262,15 +3262,15 @@ fn the_stereo_pick_keeps_both_sides_through_the_server() {
 
     let (rate, all) = rate_and_samples(&out);
     let back = &all[(all.len() / 4) * 2..];
-    let window = loudest_of(back, rate, 1.0).window;
-    let (l, r) = (left(&window), right(&window));
+    let measured = loudest_of(back, rate, 1.0);
+    let (l, r) = (left(&measured.window), right(&measured.window));
     let left_440 = tone_energy(&l, rate, 440.0);
     let left_660 = tone_energy(&l, rate, 660.0);
     let right_440 = tone_energy(&r, rate, 440.0);
     let right_660 = tone_energy(&r, rate, 660.0);
     println!(
-        "stereo pick: left 440={left_440:.0} 660={left_660:.0}, right 440={right_440:.0} 660={right_660:.0}, window at {} samples",
-        (all.len() / 4) * 2
+        "stereo pick: left 440={left_440:.0} 660={left_660:.0}, right 440={right_440:.0} 660={right_660:.0}, window at frame {} of the back half",
+        measured.start
     );
     assert!(
         left_440 > TONE_FLOOR,
