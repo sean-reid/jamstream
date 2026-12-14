@@ -822,7 +822,7 @@ impl ServerCore {
         // that has given up retransmitting is the other one, and the timeout
         // never catches it: a peer that keeps media flowing while acking
         // nothing stays "heard from" forever, and the server can no longer
-        // tell it anything. It reaches that state 65 s after a frame first
+        // tell it anything. It reaches that state about 89 s after a frame first
         // went unacked, so nothing on a merely bad link gets here.
         let gone: Vec<MemberId> = self
             .members

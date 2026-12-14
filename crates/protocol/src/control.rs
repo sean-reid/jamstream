@@ -76,11 +76,10 @@ const RTO_MAX_MS: u64 = 2_000;
 /// Attempts at one frame before the link declares the peer unreachable.
 /// A frame is retired only when it arrives and its ack comes back, so at 50%
 /// loss in each direction one attempt succeeds about a quarter of the time.
-/// At 36 attempts, 2 of 200,000 lossy runs of 45 frames gave up on a live
-/// link. Each attempt multiplies that chance by 0.75, so 48 attempts leave it
-/// at about 0.03 of that. The horizon, about 89 s, is well past the 10 s
-/// member timeout that reaps a vanished peer, so it only helps a peer that is
-/// alive on a bad link.
+/// Each attempt multiplies the chance of abandoning a live frame by 0.75, so
+/// at this budget that chance is about 0.03 times the single-attempt value.
+/// The horizon, about 89 s, is well past the 10 s member timeout that reaps a
+/// vanished peer, so it only helps a peer that is alive on a bad link.
 const MAX_SENDS: u32 = 48;
 
 /// Sequence numbers past the cumulative ack that a receiver will hold while
