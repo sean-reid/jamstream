@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.9](https://github.com/sean-reid/jamstream/compare/v0.5.8...v0.5.9) (2026-12-15)
+
+
+### Bug Fixes
+
+* **protocol:** give a frame 48 attempts before abandoning it ([#663](https://github.com/sean-reid/jamstream/issues/663)) ([e2086ed](https://github.com/sean-reid/jamstream/commit/e2086eddd5273dba8d229959490e27d9fde010ce))
+
 ## [0.5.8](https://github.com/sean-reid/jamstream/compare/v0.5.7...v0.5.8) (2026-12-14)
 
 
