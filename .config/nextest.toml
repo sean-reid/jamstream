@@ -192,3 +192,9 @@ success-output = "immediate"
 filter = 'binary(live_runtime)'
 priority = -100
 threads-required = "num-test-threads"
+
+[[profile.default.overrides]]
+# Publishes the stereo pick's tone energies on passing runs, which show how far
+# the leak sits from its threshold.
+filter = "test(=the_stereo_pick_keeps_both_sides_through_the_server)"
+success-output = "immediate"
