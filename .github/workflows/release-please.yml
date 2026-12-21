@@ -35,7 +35,7 @@ jobs:
       # whatever that tag points at. SHA256SUMS comes out of the same
       # pipeline, so it would certify the result rather than catch it.
       # Re-pin from: gh api repos/googleapis/release-please-action/tags
-      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         id: release
         with:
           # A fine-grained token scoped to this repository, contents and pull
